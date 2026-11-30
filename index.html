@@ -1,199 +1,365 @@
-<!DOCTYPE HTML>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <title>James Ni</title>
-    <meta name="author" content="James Ni">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="shortcut icon" href="images/favicon/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" type="text/css" href="stylesheet.css">
-  </head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="James Ni">
+  <meta name="description" content="James Ni's research on humanoid robotics, with selected publications and other work.">
+  <title>James Ni · Robotics Research</title>
+  <link rel="icon" href="images/favicon/favicon.ico">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172331;
+      --muted: #4c5d6d;
+      --link: #22527c;
+      --line: #dce4ea;
+      --tint: #eff5fa;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: #fff;
+      line-height: 1.55;
+    }
 
-  <body>
-    <table style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-      <tr style="padding:0px">
-        <td style="padding:0px">
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; }
+    img { display: block; max-width: 100%; }
+    p, h1, h2, h3 { margin: 0; }
+    a { color: var(--link); text-underline-offset: .19em; }
+    a:hover { color: var(--ink); }
+    :focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
 
-          <!-- Personal Information -->
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr style="padding:0px">
-            <td style="padding:2.5%;width:63%;vertical-align:middle">
-              <p class="name" style="text-align: center;"> James Ni </p>
-              <p>
-                I'm an incoming PhD student at Georgia Tech, advised by Professor <a href="https://faculty.cc.gatech.edu/~danfei/">Danfei Xu</a>. Prior to this, I was a postbaccalaureate researcher at <a href="https://bair.berkeley.edu/">Berkeley Artificial Intelligence Research (BAIR)</a>, where I have been fortunate to be advised by Professor <a href="http://www.cs.berkeley.edu/~malik/">Jitendra Malik</a>, Professor <a href="http://www.cs.berkeley.edu/~trevor/">Trevor Darrell</a>, and <a href="https://roeiherz.github.io/">Dr. Roei Herzig</a>. I am also fortunate to work with <a href="https://people.eecs.berkeley.edu/~ilija/">Ilija Radosavovic</a>. I graduated with with a double major in <a href="http://www.eecs.berkeley.edu/">EECS</a> and <a href="https://math.berkeley.edu/home/">Applied Mathematics</a> from the University of California, Berkeley 2025. I am interested in long-term goal of building general-purpose humanoid robots.
-              </p>
-              <p style="text-align:center">
-                <a href="mailto:jmni@berkeley.edu">Email</a> &nbsp;/&nbsp;
-                <a href="data/cv.pdf">CV</a> &nbsp;/&nbsp;
-                <!-- <a href="data/bio.txt">Bio</a> &nbsp;/&nbsp; -->
-                <a href="https://scholar.google.com/citations?hl=en&user=lcyX83sAAAAJ">Scholar</a> &nbsp;/&nbsp;
-                <!-- <a href="https://twitter.com/jon_barron">Twitter</a> &nbsp;/&nbsp; -->
-                <a href="https://github.com/jaynye/">Github</a>
-              </p>
-            </td>
-            <td style="padding:2.5%;width:37%;max-width:37%">
-              <a href="images/jmni.jpg"><img style="width:100%;max-width:100%;object-fit: cover; border-radius: 50%;" alt="profile photo" src="images/jmni.jpg" class="hoverZoomLink"></a>
-            </td>
-          </tr></tbody></table>
+    .shell {
+      width: min(calc(100% - 3rem), 62rem);
+      margin-inline: auto;
+    }
 
-          <!-- Information Table -->
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-              <td style="padding:0px;width:100%;vertical-align:middle">
-                <h2>Selected Publications</h2>
-                <!-- <p>
-                  My research focuses on the long-term goal of building general-purpose humanoid robots. My current work specializes in learning humanoid locomotion, tracking and bimanual manipulation using deep reinforcement learning. I am eager to expand this work using task-agnostic representation learning, vision-based control, and test-time planning for long-horizon tasks. I believe that safe, practical generalization to novel contexts and environments is achieved through (i) visuomotor foundation models trained in (ii) simulation at scale, combined with (iii) vision-based planning using a learnt dynamics model of the world.
-                </p> -->
-              </td>
-            </tr>
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem 1.45rem;
+      padding-block: 1rem;
+      border-bottom: 1px solid var(--line);
+      font-size: .9375rem;
+      font-weight: 600;
+    }
 
-            <!-- Selected Publications -->
-            <tr>
-              <td style="padding:0px;width:100%;vertical-align:middle">
-                <table style="width:100%;border:0px;border-spacing:0px 8px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-                  <tr onmouseout="genmimic_stop()" onmouseover="genmimic_start()">
-                    <td style="padding:16px;width:20%;vertical-align:middle">
-                      <div class="one">
-                        <video width="100%" height="100%" muted autoplay loop>
-                          <source src="images/genmimic-pick-book-combined.mp4" type="video/mp4">
-                        </video>
-                      </div>
-                      <!-- <div class="one">
-                        <div class="two" id='genmimic_image'>
-                          <video width="320" height="240" muted autoplay loop>
-                            <source src="images/genmimic-pick-book-demo-480p.mov" type="video/mov">
-                          </video>
-                        </div>
-                        <video width="320" height="240" muted autoplay loop>
-                          <source src="images/genmimic-pick-book-generated.mp4" type="video/mp4">
-                        </video>
-                      </div>
-                      <script type="text/javascript">
-                        function genmimic_start() {
-                          document.getElementById('genmimic_image').style.opacity = "1";
-                        }
+    main > section { scroll-margin-top: 1.25rem; }
 
-                        function genmimic_stop() {
-                          document.getElementById('genmimic_image').style.opacity = "0";
-                        }
-                        genmimic_stop()
-                      </script> -->
-                    </td>
-                    <td style="padding:8px;width:80%;vertical-align:middle">
-                      <a href="https://genmimic.github.io/">
-                        <span class="papertitle">From Generated Human Videos to Physically Plausible Robot Trajectories</span>
-                      </a>
-                      <br>
-                      <strong>James Ni<sup>*</sup></strong>,
-                      <a href="https://scholar.google.com/citations?user=Dngm3CYAAAAJ&hl=en">Zekai Wang</a><sup>*</sup>,
-                      <a href="https://wlin-at.github.io/">Wei Lin</a><sup>*</sup>,
-                      <a href="https://www.amirbar.net/">Amir Bar</a><sup>*</sup>,
-                      <a href="http://yann.lecun.com/">Yann Lecun</a><sup>&#x2020;</sup>,
-                      <a href="https://people.eecs.berkeley.edu/~trevor/">Trevor Darrell</a><sup>&#x2020;</sup>,
-                      <a href="https://people.eecs.berkeley.edu/~malik/">Jitendra Malik</a><sup>&#x2020;</sup>,
-                      <a href="https://roeiherz.github.io/">Roei Herzig</a><sup>&#x2020;</sup>
-                      <br>
-                      arXiv 2025
-                      <br>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <img src="images/gni-page-1.jpg" alt="Geometric Newton Inequalities" class="square-crop" style="--square-crop-width: 160px;">
-                    </td>
-                    <td style="padding:8px;width:80%;vertical-align:middle">
-                      <a href="https://doi.org/10.1090/proc/15372">
-                        <span class="papertitle">Geometric Newton Inequalities</span>
-                      </a>
-                        <br>
-                        <span class="papertitle">James Ni</span>
-                        <br>
-                        <span class="reference">Proceedings of the American Mathematical Society 2021</span>
-                    </td>
-                  </tr>
-                </tbody></table>
-              </td>
-            </tr>
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(8rem, 17vw, 11rem);
+      gap: .9rem clamp(1.5rem, 5vw, 4rem);
+      align-items: center;
+      padding-block: 2.6rem 2.8rem;
+    }
 
-            <!-- Selected Projects -->
-            <tr><td style="padding:8px;width:100%;vertical-align:middle">
-              <h2>Selected Projects</h2>
-            </td></tr>
-            <tr>
-              <td style="padding:0px;width:100%;vertical-align:middle">
-                <table style="width:100%;border:0px;border-spacing:0px 8px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-                  <tr onmouseout="lightning_stop()" onmouseover="lightning_start()">
-                    <td style="padding:16px;width:20%;vertical-align:middle">
-                      <div class="one">
-                        <div class="two" id="lightning-sc">
-                          <img src="images/lightning-sc.gif" style="width:100%;height:100%;object-fit: cover;">
-                        </div>
-                        <img src="images/lightning-dbm.gif" style="width:100%;height:100%;object-fit: cover;">
-                      </div>
-                      <script type="text/javascript">
-                        function lightning_start() {
-                          document.getElementById('lightning-sc').style.opacity = "1";
-                        }
+    .portrait {
+      grid-column: 2;
+      grid-row: 1 / 3;
+      border-radius: 50%;
+    }
 
-                        function lightning_stop() {
-                          document.getElementById('lightning-sc').style.opacity = "0";
-                        }
-                        lightning_stop()
-                      </script> 
-                    </td>
-                    <td style="padding:8px;width:80%;vertical-align:middle">
-                      <a href="https://arumilla.github.io/finalprojectwebpage/final/index.html">
-                        <span class="papertitle">Realistic Lightning Simulation</span>
-                      </a>
-                      <br>
-                      <strong>James Ni</strong>,
-                      <a href="https://www.linkedin.com/in/sonia-chacon-232968221/">Sonia Chacon</a>,
-                      <a href="https://www.linkedin.com/in/jencao/">Jennifer Cao</a>,
-                      <a href="https://www.linkedin.com/in/jianing-claire-ding/">Claire Ding</a>
-                      <br>
-                      <it>CS 184: Computer Graphics, Project Showcase Winner, <a href="https://cs184.eecs.berkeley.edu/sp25/project/showcase/">Spring 2025</a></it>
-                      <br>
-                    </td>
-                  </tr>
-                </tbody></table>
-              </td>
-            </tr>
-            
-            <!-- Honors & Awards -->
-            <tr>
-              <td style="padding:8px;width:100%;vertical-align:middle">
-                <h2>Honors & Awards</h2>
-                <ul>
-                  <li><a href="https://www2.eecs.berkeley.edu/Students/Awards/9/"> Arthur M. Hopkins Award</a>, UC Berkeley EECS 2025</li>
-                  <li>B.S. in EECS with Highest Honors 2025</li>
-                  <li>B.A. in Applied Mathematics with Highest Distinction in General Scholarship 2025</li>
-                </ul>
-              </td>
-            </tr>
+    .portrait img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: inherit;
+    }
 
-            <!-- Teaching Experience -->
-            <tr>
-              <td style="padding:8px;width:100%;vertical-align:middle">
-                <h2>Teaching</h2>
-                <p>I have been a undergraduate student instructor for the following courses:</p>
-                <ul>
-                  <li><papertitle>CS 189: Introduction to Machine Learning - <a href="https://people.eecs.berkeley.edu/~jrs/189s25/">Spring 2025</a>, <a href="https://web.archive.org/web/20250107181729/https://eecs189.org/">Fall 2024</a></papertitle></li>
-                  <li><papertitle>EECS 16B: Designing Information Devices and Systems II - <a href="https://eecs16b.org/">Spring 2024</a></papertitle></li>
-                </ul>
-                <p>I have been a lab assistant for the following courses:</p>
-                <ul>
-                  <li><papertitle>EECS 16B: Designing Information Devices and Systems II - <a href="https://inst.eecs.berkeley.edu/~ee16b/fa23/">Fall 2023</a>, <a href="https://inst.eecs.berkeley.edu/~ee16b/sp23/">Spring 2023</a></papertitle> (CalNet ID required)</li>
-                </ul>
-              </td>
-            </tr>
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+    h1 { font-size: clamp(2.65rem, 6vw, 4rem); letter-spacing: -.04em; line-height: 1.06; }
+    h2 { font-size: clamp(1.85rem, 4vw, 2.35rem); letter-spacing: -.025em; line-height: 1.15; }
+    .research-focus { margin-top: .5rem; color: var(--link); font-size: 1.125rem; }
+    .bio { color: var(--muted); }
 
-          </tbody></table>
-        </td>
-      </tr>
-      <tr>
-        <td style="padding:8px;width:100%;text-align:right">
-          <p>Template from <a href="https://jonbarron.info/">Jon Barron</a>.</p>
-        </td>
-      </tr>
-    </table>
-  </body>
+    .contact-links, .paper-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .5rem 1.05rem;
+      padding: 0;
+      margin: .9rem 0 0;
+      list-style: none;
+      font-size: .9375rem;
+      font-weight: 600;
+    }
+
+    .publications h2 { padding-bottom: .9rem; }
+
+    .paper {
+      display: grid;
+      grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
+      gap: 1.25rem clamp(1.5rem, 4vw, 2.75rem);
+      align-items: center;
+      padding-block: 1.4rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .paper-preview {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: .5rem;
+      background: #fff;
+    }
+
+    .paper-preview img,
+    .paper-preview video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .paper-preview img { padding: .55rem; }
+
+    .paper-preview video {
+      background: #f3f6f9;
+      visibility: hidden;
+    }
+
+    .paper-preview.is-playing video { visibility: visible; }
+    .paper-preview.is-playing img { opacity: 0; }
+
+    .venue { color: var(--link); font-size: .875rem; font-weight: 650; }
+    .paper h3 { margin-block: .2rem .45rem; }
+    h3 { font-size: 1.2rem; font-weight: 650; line-height: 1.3; }
+    h3 a { color: var(--ink); text-decoration: none; }
+    h3 a:hover { color: var(--link); text-decoration: underline; }
+    .authors, .contributions { color: var(--muted); font-size: .9375rem; }
+    .authors a { color: inherit; text-decoration-color: #a6b6c5; }
+    .authors strong { color: var(--ink); }
+    .contributions { margin-top: .2rem; }
+    .description { margin-top: .65rem; }
+    .paper-links { margin-top: .75rem; }
+
+    .preview-button {
+      padding: .3rem .65rem;
+      border: 1px solid #ccdce9;
+      border-radius: .35rem;
+      background: var(--tint);
+      color: var(--link);
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .preview-button:hover { border-color: var(--link); }
+
+    .content-section { margin-top: 1.25rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
+    .content-section h2 { margin-bottom: .65rem; }
+    .other-entry { padding-block: .75rem; }
+    .other-entry + .other-entry { border-top: 1px solid var(--line); }
+    .other-entry h3 a { text-decoration: underline; }
+    .other-entry p { margin-top: .3rem; color: var(--muted); }
+    .text-list { margin: .7rem 0 0; padding-inline-start: 1.25rem; color: var(--muted); }
+    .text-list li + li { margin-top: .3rem; }
+    .site-footer { margin-block: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
+
+    @media (max-width: 39rem) {
+      .shell { width: calc(100% - 2rem); }
+      .intro { grid-template-columns: minmax(0, 1fr) clamp(4.5rem, 19vw, 6.25rem); padding-block: 1.8rem 2.15rem; }
+      .portrait { grid-row: 1; }
+      .intro-copy { grid-column: 1 / -1; }
+      .paper { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+      .paper-preview { width: min(100%, 27rem); }
+      .content-section { padding-top: 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell">
+    <nav class="section-nav" aria-label="Page sections">
+      <a href="#publications">Publications</a>
+      <a href="#other-works">Other Works</a>
+      <a href="#teaching">Teaching</a>
+    </nav>
+  </header>
+
+  <main class="shell" id="home">
+    <section class="intro" aria-labelledby="name">
+      <div>
+        <h1 id="name">James Ni</h1>
+        <p class="research-focus">I’m interested in building general-purpose humanoid robots.</p>
+      </div>
+      <a class="portrait" href="images/jmni.jpg">
+        <img src="images/jmni.jpg" alt="Portrait of James Ni" width="960" height="959">
+      </a>
+      <div class="intro-copy">
+        <p class="bio">I’m an incoming PhD student at Georgia Tech, advised by <a href="https://faculty.cc.gatech.edu/~danfei/">Danfei Xu</a>. Previously, I was a postbaccalaureate researcher at <a href="https://bair.berkeley.edu/">Berkeley Artificial Intelligence Research (BAIR)</a>, advised by <a href="https://people.eecs.berkeley.edu/~malik/">Jitendra Malik</a>, <a href="https://people.eecs.berkeley.edu/~trevor/">Trevor Darrell</a>, and <a href="https://roeiherz.github.io/">Roei Herzig</a>. I also work with <a href="https://people.eecs.berkeley.edu/~ilija/">Ilija Radosavovic</a>. I graduated from UC Berkeley in 2025 with a double major in <a href="https://eecs.berkeley.edu/">EECS</a> and <a href="https://math.berkeley.edu/">Applied Mathematics</a>.</p>
+        <ul class="contact-links" aria-label="Contact and profiles">
+          <li><a href="mailto:jmni@berkeley.edu">Email</a></li>
+          <li><a href="data/cv.pdf">CV</a></li>
+          <li><a href="https://scholar.google.com/citations?hl=en&amp;user=lcyX83sAAAAJ">Google Scholar</a></li>
+          <li><a href="https://github.com/jaynye/">GitHub</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="publications" id="publications" aria-labelledby="publications-heading">
+      <h2 id="publications-heading">Selected Robotics Publications</h2>
+
+      <article class="paper" aria-labelledby="social-humanoid-title" data-demo="Social Humanoid’s High-Five">
+        <div class="paper-preview">
+          <img src="images/social-humanoid-method.webp" alt="Social Humanoid architecture from RGB-D input to motion generation and whole-body tracking on the Unitree G1" width="1080" height="530">
+          <video src="images/social-humanoid-high-five.mp4" preload="none" muted loop playsinline aria-hidden="true"></video>
+        </div>
+        <div>
+          <p class="venue">CoRL 2026</p>
+          <h3 id="social-humanoid-title"><a href="https://von31.github.io/social-humanoid/">Social Humanoid: Socially Responsive Human–Humanoid Interaction</a></h3>
+          <p class="authors">
+            <a href="https://von31.github.io/">Vongani H. Maluleke</a><sup>*</sup>,
+            <strong>James Ni<sup>*</sup></strong>,
+            <a href="https://www.linkedin.com/in/kie-horiuchi-95b58434a/">Kie Horiuchi</a>,
+            <a href="https://muelea.github.io/">Lea Wilken</a>,
+            <a href="https://jiahuilei.com/">Jiahui Lei</a>,
+            <a href="https://evonneng.github.io/">Evonne Ng</a>,
+            <a href="https://roeiherz.github.io/">Roei Herzig</a>,
+            <a href="https://people.eecs.berkeley.edu/~malik/">Jitendra Malik</a>,
+            <a href="https://people.eecs.berkeley.edu/~trevor/">Trevor Darrell</a>,
+            <a href="https://people.eecs.berkeley.edu/~kanazawa/">Angjoo Kanazawa</a>
+          </p>
+          <p class="contributions">* Equal contribution</p>
+          <p class="description">A Unitree G1 uses live camera input to anticipate a person’s movements and respond with coordinated whole-body motion.</p>
+          <ul class="paper-links" aria-label="Social Humanoid resources">
+            <li><a href="https://von31.github.io/social-humanoid/">Project page</a></li>
+            <li><a href="https://arxiv.org/pdf/2611.08407">Paper</a></li>
+            <li class="preview-control" hidden><button class="preview-button" type="button">Play demo</button></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="paper" aria-labelledby="genmimic-title" data-demo="GenMimic’s book pick-up">
+        <div class="paper-preview">
+          <img src="images/genmimic-method.webp" alt="GenMimic training and testing pipelines, including the steps from generated video to physical robot execution" width="1080" height="626">
+          <video src="images/genmimic-pick-book-combined.mp4" preload="none" muted loop playsinline aria-hidden="true"></video>
+        </div>
+        <div>
+          <p class="venue">arXiv 2025</p>
+          <h3 id="genmimic-title"><a href="https://genmimic.github.io/">From Generated Human Videos to Physically Plausible Robot Trajectories</a></h3>
+          <p class="authors">
+            <strong>James Ni<sup>*</sup></strong>,
+            <a href="https://scholar.google.com/citations?user=Dngm3CYAAAAJ&amp;hl=en">Zekai Wang</a><sup>*</sup>,
+            <a href="https://wlin-at.github.io/">Wei Lin</a><sup>*</sup>,
+            <a href="https://www.amirbar.net/">Amir Bar</a><sup>*</sup>,
+            <a href="https://yann.lecun.com/">Yann LeCun</a><sup>†</sup>,
+            <a href="https://people.eecs.berkeley.edu/~trevor/">Trevor Darrell</a><sup>†</sup>,
+            <a href="https://people.eecs.berkeley.edu/~malik/">Jitendra Malik</a><sup>†</sup>,
+            <a href="https://roeiherz.github.io/">Roei Herzig</a><sup>†</sup>
+          </p>
+          <p class="contributions">* Equal contribution · † Equal advising</p>
+          <p class="description">GenMimic reconstructs motion from generated human videos and uses it to guide a humanoid robot without task-specific fine-tuning.</p>
+          <ul class="paper-links" aria-label="GenMimic resources">
+            <li><a href="https://genmimic.github.io/">Project page</a></li>
+            <li><a href="https://arxiv.org/pdf/2512.05094">Paper</a></li>
+            <li class="preview-control" hidden><button class="preview-button" type="button">Play demo</button></li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section id="other-works" class="content-section" aria-labelledby="other-works-heading">
+      <h2 id="other-works-heading">Other Works</h2>
+
+      <article class="other-entry">
+        <h3><a href="https://doi.org/10.1090/proc/15372">Geometric Newton Inequalities</a></h3>
+        <p><strong>James Ni</strong></p>
+        <p><cite>Proceedings of the American Mathematical Society</cite>, 2021</p>
+      </article>
+
+      <article class="other-entry">
+        <h3><a href="https://arumilla.github.io/finalprojectwebpage/final/index.html">Realistic Lightning Simulation</a></h3>
+        <p>
+          <strong>James Ni</strong>,
+          <a href="https://www.linkedin.com/in/sonia-chacon-232968221/">Sonia Chacon</a>,
+          <a href="https://www.linkedin.com/in/jencao/">Jennifer Cao</a>,
+          <a href="https://www.linkedin.com/in/jianing-claire-ding/">Claire Ding</a>
+        </p>
+        <p>CS 184 Computer Graphics · <a href="https://cs184.eecs.berkeley.edu/sp25/project/showcase/">Project Showcase Winner, Spring 2025</a></p>
+      </article>
+    </section>
+
+    <section id="teaching" class="content-section" aria-labelledby="teaching-heading">
+      <h2 id="teaching-heading">Teaching</h2>
+      <ul class="text-list">
+        <li>Undergraduate student instructor, CS 189 Introduction to Machine Learning (<a href="https://people.eecs.berkeley.edu/~jrs/189s25/">Spring 2025</a>, <a href="https://web.archive.org/web/20250107181729/https://eecs189.org/">Fall 2024</a>)</li>
+        <li>Undergraduate student instructor, EECS 16B Designing Information Devices and Systems II (<a href="https://eecs16b.org/">Spring 2024</a>)</li>
+        <li>Lab assistant, EECS 16B (<a href="https://inst.eecs.berkeley.edu/~ee16b/fa23/">Fall 2023</a>, <a href="https://inst.eecs.berkeley.edu/~ee16b/sp23/">Spring 2023</a>, CalNet ID required)</li>
+      </ul>
+    </section>
+
+    <section class="content-section" aria-labelledby="honors-heading">
+      <h2 id="honors-heading">Honors &amp; Awards</h2>
+      <ul class="text-list">
+        <li><a href="https://www2.eecs.berkeley.edu/Students/Awards/9/">Arthur M. Hopkins Award</a>, UC Berkeley EECS, 2025</li>
+        <li>B.S. in EECS with Highest Honors, 2025</li>
+        <li>B.A. in Applied Mathematics with Highest Distinction in General Scholarship, 2025</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <p>Adapted from <a href="https://jonbarron.info/">Jon Barron’s template</a>.</p>
+  </footer>
+
+  <script>
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    for (const paper of document.querySelectorAll(".paper")) {
+      const preview = paper.querySelector(".paper-preview");
+      const video = preview.querySelector("video");
+      const control = paper.querySelector(".preview-control");
+      const button = control.querySelector("button");
+      let startedByHover = false;
+
+      function setButtonLabel(label) {
+        button.textContent = label;
+        button.setAttribute("aria-label", `${label} for ${paper.dataset.demo}`);
+      }
+
+      function stopPreview() {
+        startedByHover = false;
+        video.pause();
+        if (video.currentTime !== 0) video.currentTime = 0;
+        preview.classList.remove("is-playing");
+        setButtonLabel("Play demo");
+      }
+
+      function playPreview(fromHover) {
+        startedByHover = fromHover;
+        video.muted = true;
+        setButtonLabel("Stop demo");
+        video.play().catch((error) => {
+          if (error.name !== "AbortError") stopPreview();
+        });
+      }
+
+      video.addEventListener("playing", () => {
+        if (!video.paused) preview.classList.add("is-playing");
+      });
+      video.addEventListener("error", stopPreview);
+
+      paper.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "mouse" && !reducedMotion.matches && video.paused) playPreview(true);
+      });
+      paper.addEventListener("pointerleave", () => {
+        if (startedByHover) stopPreview();
+      });
+      reducedMotion.addEventListener("change", () => {
+        if (reducedMotion.matches && startedByHover) stopPreview();
+      });
+
+      button.addEventListener("click", () => {
+        if (video.paused) playPreview(false);
+        else stopPreview();
+      });
+
+      setButtonLabel("Play demo");
+      control.hidden = false;
+    }
+  </script>
+</body>
 </html>
